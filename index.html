@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>inSite: find who has done it before</title>
+<meta name="description" content="An execution graph for engineering orgs. Ask who has solved a problem and get ranked people with links to the work.">
+<style>
+:root{--bg:#f6f4f0;--card:#fff;--ink:#1c1b19;--mute:#6b6760;--line:#e4e0d8;--accent:#0b5d57;--accent-ink:#fff;--soft:#e6f0ee;--warn:#8a5a00;--warn-bg:#fbf1dc;--r:14px;font-size:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1d1c1a;--ink:#f1eee8;--mute:#a09b92;--line:#33312d;--accent:#59c2b6;--accent-ink:#0d1f1d;--soft:#18312e;--warn:#e8b95a;--warn-bg:#2d2412}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:1.5rem;font-weight:700;letter-spacing:-.02em}.logo b{color:var(--accent)}
+.tag{color:var(--mute);font-size:.9rem}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.025em;line-height:1.15;margin:22px 0 6px;max-width:22ch}
+.lede{color:var(--mute);max-width:60ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+form.q{display:flex;gap:8px}
+input[type=text]{flex:1;font:inherit;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=text]:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button.go{font:inherit;font-weight:600;padding:0 20px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{font:inherit;font-size:.85rem;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:14px 20px;margin:14px 0 18px;font-size:.85rem;color:var(--mute);align-items:center}
+select{font:inherit;font-size:.85rem;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.res{margin-bottom:14px}
+.rhead{display:flex;align-items:center;gap:12px}
+.rank{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:700;flex:none}
+.rname{font-weight:650;font-size:1.05rem}.rhandle{color:var(--mute);font-size:.85rem}
+.pill{margin-left:auto;font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--accent)}
+.pill.thin{background:var(--warn-bg);color:var(--warn)}
+.caps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.cap{font-size:.78rem;padding:2px 9px;border-radius:6px;border:1px solid var(--line);color:var(--mute)}
+.bar{height:4px;border-radius:2px;background:var(--line);margin:6px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.ev{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.ev li{padding:10px 0;border-bottom:1px solid var(--line)}.ev li:last-child{border-bottom:0}
+.evt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.kind{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.evt a,.evt span.t{font-weight:550;color:var(--ink);text-decoration:none}.evt a:hover{text-decoration:underline;color:var(--accent)}
+.meta{font-size:.8rem;color:var(--mute)}
+.why{font-size:.8rem;color:var(--mute);margin-top:2px}
+mark{background:var(--soft);color:inherit;border-radius:3px;padding:0 2px}
+.side h3{margin:0 0 8px;font-size:.95rem}.side ul{margin:0 0 16px;padding-left:18px;color:var(--mute);font-size:.88rem}.side li{margin-bottom:4px}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:.85rem;margin-bottom:16px}
+.empty{color:var(--mute);padding:28px;text-align:center}
+.file{font-size:.85rem;color:var(--accent);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;font-family:inherit}
+footer{margin-top:36px;color:var(--mute);font-size:.82rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">in<b>Site</b></div>
+    <div class="tag" id="source"></div>
+  </header>
+  <h1>Who here has done this before?</h1>
+  <p class="lede">Ask a plain-English question. inSite ranks people by the work they have actually shipped, reviewed and written down, and shows you the receipts. Nobody fills in a profile.</p>
+
+  <div class="grid">
+    <main>
+      <form class="q" id="form" role="search">
+        <input type="text" id="q" aria-label="Describe the problem" placeholder="e.g. zero-downtime auth migration" autocomplete="off">
+        <button class="go" type="submit">Find people</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <div class="controls">
+        <label>Viewing as <select id="viewer"></select></label>
+        <label>Recency half-life <select id="half"><option value="180">6 months</option><option value="365" selected>12 months</option><option value="730">24 months</option></select></label>
+        <button class="file" id="load" type="button">Load your own graph.json</button>
+        <input type="file" id="file" accept="application/json" hidden>
+      </div>
+      <div id="notice"></div>
+      <div id="out"></div>
+    </main>
+    <aside class="side card">
+      <h3>What inSite reads</h3>
+      <ul>
+        <li>Merged PR titles and descriptions</li>
+        <li>Changed file paths (not diffs)</li>
+        <li>Substantive review comments</li>
+        <li>Docs, RFC and ADR authorship</li>
+      </ul>
+      <h3>What it never reads</h3>
+      <ul>
+        <li>Lines of code or commit counts</li>
+        <li>Approvals, rejections, ratings</li>
+        <li>Performance reviews or HR data</li>
+        <li>Repos the viewer cannot open</li>
+      </ul>
+      <h3>How a rank is built</h3>
+      <ul>
+        <li>Text match against each artifact</li>
+        <li>Docs and reviews count a bit more than PRs</li>
+        <li>Older work fades with the half-life you pick</li>
+        <li>A person's top five artifacts are combined</li>
+        <li>A match backed by one artifact is labelled "thin"</li>
+      </ul>
+      <h3>Opt-out</h3>
+      <p class="meta" style="margin:0">People on the opt-out list never appear in results. In the demo, one engineer has opted out.</p>
+    </aside>
+  </div>
+  <footer>Demo data is synthetic. No real people, repos or companies. <a href="https://github.com/Stephen-Carras/insite">Source on GitHub</a>.</footer>
+</div>
+
+<script src="src/core.js"></script>
+<script src="data/demo-graph.js"></script>
+<script>
+(function () {
+  var graph = window.INSITE_DEMO;
+  var EXAMPLES = ['zero-downtime auth migration', 'hardware-to-cloud telemetry constraints', 'production incident hotfix', 'offline mobile sync conflicts', 'secrets rotation', 'vector search relevance'];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') n.textContent = attrs[k]; else if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+
+  function viewers() {
+    var priv = Object.keys(graph.repos || {}).filter(function (r) { return graph.repos[r].private; });
+    var open = Object.keys(graph.repos || {}).filter(function (r) { return !graph.repos[r].private; });
+    var list = [{ id: 'all', label: 'VP of Engineering (can read every repo)', repos: null }];
+    if (priv.length) list.push({ id: 'limited', label: 'TPM (cannot read ' + priv.join(', ') + ')', repos: open });
+    return list;
+  }
+
+  function setupViewer() {
+    var sel = $('viewer'); sel.textContent = '';
+    viewers().forEach(function (v) { sel.appendChild(el('option', { value: v.id, text: v.label })); });
+  }
+
+  function currentViewer() {
+    var id = $('viewer').value;
+    return viewers().filter(function (v) { return v.id === id; })[0] || viewers()[0];
+  }
+
+  function fmtDate(s) { return new Date(s).toLocaleDateString(undefined, { year: 'numeric', month: 'short' }); }
+
+  function highlight(text, terms) {
+    var frag = document.createDocumentFragment();
+    var words = String(text).split(/(\s+)/);
+    words.forEach(function (w) {
+      var hit = w.trim() && InSite.tokenize(w).some(function (t) { return terms.indexOf(t) !== -1; });
+      frag.appendChild(hit ? el('mark', { text: w }) : document.createTextNode(w));
+    });
+    return frag;
+  }
+
+  function render(result) {
+    var out = $('out'); out.textContent = '';
+    if (!result.terms.length) { out.appendChild(el('div', { class: 'empty', text: 'Describe a problem to search.' })); return; }
+    if (!result.results.length) {
+      out.appendChild(el('div', { class: 'empty', text: 'No one the viewer can see has matching work. Try fewer or different words.' })); return;
+    }
+    var isReal = graph.source === 'github';
+    var terms = result.terms.concat(result.expanded);
+    result.results.forEach(function (r, i) {
+      var ev = el('ul', { class: 'ev' });
+      r.evidence.forEach(function (e) {
+        var a = e.artifact;
+        var title = isReal && a.url && /^https:\/\//.test(a.url) ? el('a', { href: a.url, target: '_blank', rel: 'noopener noreferrer', text: a.title }) : el('span', { class: 't', text: a.title });
+        var li = el('li', {}, [
+          el('div', { class: 'evt' }, [el('span', { class: 'kind', text: a.type === 'pr' ? 'Merged PR' : a.type === 'review' ? 'Review' : 'Doc' }), title]),
+          el('div', { class: 'meta', text: a.repo + ' · ' + fmtDate(a.date) + (a.context ? ' · ' + a.context : '') + (isReal ? '' : ' · ' + (a.ref || '') + ' (demo reference)') })
+        ]);
+        var why = el('div', { class: 'why' }); why.appendChild(highlight((a.summary || '').slice(0, 220) + ((a.summary || '').length > 220 ? '…' : ''), terms));
+        li.appendChild(why); ev.appendChild(li);
+      });
+      var card = el('article', { class: 'card res' }, [
+        el('div', { class: 'rhead' }, [
+          el('div', { class: 'rank', text: String(i + 1) }),
+          el('div', {}, [el('div', { class: 'rname', text: r.person.name || r.person.handle }), el('div', { class: 'rhandle', text: '@' + r.person.handle })]),
+          el('span', { class: 'pill' + (r.confidence === 'thin' ? ' thin' : ''), text: r.confidence === 'thin' ? 'Thin evidence: 1 artifact' : r.confidence === 'moderate' ? 'Moderate evidence' : 'Strong evidence' })
+        ]),
+        el('div', { class: 'bar', title: 'Relative match' }, [el('i', { style: 'width:' + r.relative + '%' })]),
+        el('div', { class: 'caps' }, r.capabilities.map(function (c) { return el('span', { class: 'cap', text: c }); })),
+        el('div', { class: 'meta', text: r.evidenceCount + ' matching artifact' + (r.evidenceCount === 1 ? '' : 's') + ' across ' + r.repos.length + ' repo' + (r.repos.length === 1 ? '' : 's') + '. Showing the strongest ' + r.evidence.length + '.' }),
+        ev
+      ]);
+      out.appendChild(card);
+    });
+  }
+
+  function run() {
+    var q = $('q').value;
+    var now = graph.source === 'demo' ? Date.parse(graph.generated) : Date.now();
+    var v = currentViewer();
+    var res = InSite.rank(graph, q, { viewer: { repos: v.repos }, now: now, halfLifeDays: Number($('half').value) });
+    var n = $('notice'); n.textContent = '';
+    if (graph.source !== 'github') n.appendChild(el('div', { class: 'note', text: 'Demo mode: this static page holds the whole graph in your browser, so the "Viewing as" switch only shows how ACL filtering behaves. A real deployment checks GitHub permissions on the server.' }));
+    render(res);
+  }
+
+  function init() {
+    $('source').textContent = graph.org + ' · ' + graph.artifacts.length + ' artifacts · ' + graph.people.length + ' people';
+    setupViewer();
+    var chips = $('chips'); chips.textContent = '';
+    EXAMPLES.forEach(function (ex) { var b = el('button', { class: 'chip', type: 'button', text: ex }); b.onclick = function () { $('q').value = ex; run(); }; chips.appendChild(b); });
+  }
+
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  $('viewer').addEventListener('change', run);
+  $('half').addEventListener('change', run);
+  $('load').onclick = function () { $('file').click(); };
+  $('file').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try { var g = JSON.parse(r.result); InSite.validateGraph(g); g.source = g.source || 'github'; graph = g; init(); $('out').textContent = ''; $('notice').textContent = ''; }
+      catch (err) { $('notice').textContent = ''; $('notice').appendChild(el('div', { class: 'note', text: 'Could not load graph: ' + err.message })); }
+    };
+    r.readAsText(f);
+  });
+  init(); $('q').value = EXAMPLES[0]; run();
+})();
+</script>
+</body>
+</html>

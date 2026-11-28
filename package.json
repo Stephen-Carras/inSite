@@ -1,0 +1,14 @@
+{
+  "name": "insite",
+  "version": "0.1.0",
+  "description": "Execution graph for engineering orgs: find who has solved a problem, with receipts.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node -e \"require('http').createServer((q,s)=>{const f=require('fs'),p=require('path');let u=q.url.split('?')[0];if(u==='/')u='/index.html';const fp=p.join(__dirname,u);f.readFile(fp,(e,d)=>{if(e){s.writeHead(404);return s.end('Not found')}s.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.json':'application/json'}[p.extname(fp)]||'text/plain'});s.end(d)})}).listen(8080,()=>console.log('http://localhost:8080'))\"",
+    "demo": "node scripts/make-demo.js",
+    "ingest": "node ingest/github.js",
+    "test": "node --test"
+  }
+}

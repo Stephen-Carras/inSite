@@ -1,0 +1,1857 @@
+{
+ "schema": 1,
+ "source": "demo",
+ "org": "northwind-demo (synthetic)",
+ "generated": "2026-11-01T00:00:00.000Z",
+ "repos": {
+  "auth-service": {
+   "private": false
+  },
+  "telemetry-ingest": {
+   "private": false
+  },
+  "ledger-db": {
+   "private": false
+  },
+  "payments-api": {
+   "private": false
+  },
+  "notify": {
+   "private": false
+  },
+  "platform-infra": {
+   "private": false
+  },
+  "observability": {
+   "private": false
+  },
+  "mobile-app": {
+   "private": false
+  },
+  "data-pipelines": {
+   "private": false
+  },
+  "security-platform": {
+   "private": true
+  },
+  "search-service": {
+   "private": false
+  },
+  "build-tools": {
+   "private": false
+  },
+  "public-api": {
+   "private": false
+  }
+ },
+ "people": [
+  {
+   "id": "priya-raman",
+   "handle": "priya-raman",
+   "name": "Priya Raman"
+  },
+  {
+   "id": "marcus-webb",
+   "handle": "marcus-webb",
+   "name": "Marcus Webb"
+  },
+  {
+   "id": "elena-sokolova",
+   "handle": "elena-sokolova",
+   "name": "Elena Sokolova"
+  },
+  {
+   "id": "tom-s-herrera",
+   "handle": "tom-s-herrera",
+   "name": "Tomás Herrera"
+  },
+  {
+   "id": "aiko-tanaka",
+   "handle": "aiko-tanaka",
+   "name": "Aiko Tanaka"
+  },
+  {
+   "id": "devon-brooks",
+   "handle": "devon-brooks",
+   "name": "Devon Brooks"
+  },
+  {
+   "id": "nadia-haddad",
+   "handle": "nadia-haddad",
+   "name": "Nadia Haddad"
+  },
+  {
+   "id": "jonas-lindqvist",
+   "handle": "jonas-lindqvist",
+   "name": "Jonas Lindqvist"
+  },
+  {
+   "id": "grace-okafor",
+   "handle": "grace-okafor",
+   "name": "Grace Okafor"
+  },
+  {
+   "id": "sam-whitfield",
+   "handle": "sam-whitfield",
+   "name": "Sam Whitfield"
+  },
+  {
+   "id": "mei-ling-chou",
+   "handle": "mei-ling-chou",
+   "name": "Mei-Ling Chou"
+  },
+  {
+   "id": "rafael-costa",
+   "handle": "rafael-costa",
+   "name": "Rafael Costa"
+  },
+  {
+   "id": "hannah-bauer",
+   "handle": "hannah-bauer",
+   "name": "Hannah Bauer"
+  },
+  {
+   "id": "imran-qureshi",
+   "handle": "imran-qureshi",
+   "name": "Imran Qureshi"
+  },
+  {
+   "id": "luc-a-ferrer",
+   "handle": "luc-a-ferrer",
+   "name": "Lucía Ferrer"
+  },
+  {
+   "id": "owen-pratt",
+   "handle": "owen-pratt",
+   "name": "Owen Pratt"
+  },
+  {
+   "id": "zara-abdi",
+   "handle": "zara-abdi",
+   "name": "Zara Abdi"
+  },
+  {
+   "id": "victor-nguyen",
+   "handle": "victor-nguyen",
+   "name": "Victor Nguyen"
+  },
+  {
+   "id": "beth-kowalski",
+   "handle": "beth-kowalski",
+   "name": "Beth Kowalski"
+  },
+  {
+   "id": "kenji-mori",
+   "handle": "kenji-mori",
+   "name": "Kenji Mori"
+  },
+  {
+   "id": "amara-eze",
+   "handle": "amara-eze",
+   "name": "Amara Eze"
+  },
+  {
+   "id": "dmitri-volkov",
+   "handle": "dmitri-volkov",
+   "name": "Dmitri Volkov"
+  }
+ ],
+ "artifacts": [
+  {
+   "id": "auth-service:100",
+   "type": "pr",
+   "repo": "auth-service",
+   "person": "mei-ling-chou",
+   "title": "Migrate session tokens to OAuth2 with dual-write and shadow reads",
+   "summary": "Moves login from legacy cookie sessions to OAuth2 access tokens with zero downtime. Writes both formats for 30 days, shadow-reads the new path, and flips per cohort behind a flag. Rollback is a flag flip.",
+   "paths": [
+    "services/auth/",
+    "migrations/"
+   ],
+   "date": "2024-04-29T00:00:00.000Z",
+   "ref": "auth-service#400",
+   "capabilities": [
+    "auth and identity",
+    "zero-downtime migration",
+    "incident response"
+   ],
+   "context": "incident"
+  },
+  {
+   "id": "auth-service:101",
+   "type": "doc",
+   "repo": "auth-service",
+   "person": "mei-ling-chou",
+   "title": "RFC: Zero-downtime session migration",
+   "summary": "Expand and contract plan for moving session auth to OAuth2. Covers dual-write, shadow reads, cohort rollout, rollback, and the parity metric that gates each step.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2024-04-17T00:00:00.000Z",
+   "ref": "auth-service/docs/rfcs",
+   "capabilities": [
+    "auth and identity",
+    "zero-downtime migration",
+    "incident response"
+   ],
+   "context": "design"
+  },
+  {
+   "id": "auth-service:102",
+   "type": "pr",
+   "repo": "auth-service",
+   "person": "sam-whitfield",
+   "title": "Cut over remaining mobile clients to OIDC token exchange",
+   "summary": "Final cutover for iOS and Android. Dual-write window closed after parity checks stayed at 100% for 14 days.",
+   "paths": [
+    "services/auth/",
+    "clients/mobile/"
+   ],
+   "date": "2024-05-24T00:00:00.000Z",
+   "ref": "auth-service#403",
+   "capabilities": [
+    "auth and identity",
+    "zero-downtime migration",
+    "mobile and offline sync"
+   ],
+   "context": "migration"
+  },
+  {
+   "id": "auth-service:103",
+   "type": "review",
+   "repo": "auth-service",
+   "person": "nadia-haddad",
+   "title": "Review on: Migrate session tokens to OAuth2 with dual-write and shadow reads",
+   "summary": "The dual-write window needs an explicit exit criterion. I would add a parity metric per cohort and refuse to flip until it holds for two weeks. Also check the token refresh path: old cookies carry no refresh semantics so mobile will hit a thundering herd at cutover. Stagger by cohort and add jitter.",
+   "paths": [
+    "services/auth/",
+    "migrations/"
+   ],
+   "date": "2024-04-27T00:00:00.000Z",
+   "ref": "auth-service#403",
+   "capabilities": [
+    "auth and identity",
+    "zero-downtime migration"
+   ],
+   "context": "migration"
+  },
+  {
+   "id": "auth-service:104",
+   "type": "review",
+   "repo": "auth-service",
+   "person": "sam-whitfield",
+   "title": "Review on: Migrate session tokens to OAuth2 with dual-write and shadow reads",
+   "summary": "The dual-write window needs an explicit exit criterion. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "services/auth/",
+    "migrations/"
+   ],
+   "date": "2024-04-26T00:00:00.000Z",
+   "ref": "auth-service#404",
+   "capabilities": [
+    "auth and identity",
+    "zero-downtime migration"
+   ],
+   "context": "migration"
+  },
+  {
+   "id": "telemetry-ingest:105",
+   "type": "pr",
+   "repo": "telemetry-ingest",
+   "person": "hannah-bauer",
+   "title": "Backpressure-aware MQTT bridge from device fleet to cloud stream",
+   "summary": "Hardware-to-cloud telemetry path. Gateways buffer to flash during uplink loss, the bridge applies per-device rate limits, and the cloud side writes to Kinesis with partition keys by device cohort.",
+   "paths": [
+    "bridge/mqtt/",
+    "infra/streams/"
+   ],
+   "date": "2025-12-19T00:00:00.000Z",
+   "ref": "telemetry-ingest#405",
+   "capabilities": [
+    "telemetry and observability",
+    "hardware-to-cloud"
+   ],
+   "context": "integration"
+  },
+  {
+   "id": "telemetry-ingest:106",
+   "type": "doc",
+   "repo": "telemetry-ingest",
+   "person": "hannah-bauer",
+   "title": "Design: Edge-to-cloud telemetry constraints",
+   "summary": "Covers intermittent connectivity, flash buffering, clock drift, backpressure, and cost per device per month for the cloud stream.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2025-12-07T00:00:00.000Z",
+   "ref": "telemetry-ingest/docs/rfcs",
+   "capabilities": [
+    "telemetry and observability"
+   ],
+   "context": "design"
+  },
+  {
+   "id": "telemetry-ingest:107",
+   "type": "pr",
+   "repo": "telemetry-ingest",
+   "person": "priya-raman",
+   "title": "Add OTA firmware update channel to telemetry gateway",
+   "summary": "Staged firmware rollout over the same MQTT session with signed manifests and automatic rollback if heartbeat is lost for 3 intervals.",
+   "paths": [
+    "bridge/mqtt/",
+    "firmware/ota/"
+   ],
+   "date": "2026-01-13T00:00:00.000Z",
+   "ref": "telemetry-ingest#408",
+   "capabilities": [
+    "telemetry and observability",
+    "hardware-to-cloud",
+    "incident response"
+   ],
+   "context": "incident"
+  },
+  {
+   "id": "telemetry-ingest:108",
+   "type": "review",
+   "repo": "telemetry-ingest",
+   "person": "aiko-tanaka",
+   "title": "Review on: Backpressure-aware MQTT bridge from device fleet to cloud stream",
+   "summary": "Device clocks drift, so event time cannot be trusted for ordering. Stamp at the gateway and carry both. For constrained uplinks, batch with a size cap rather than a time cap or you will blow the flash buffer during long outages.",
+   "paths": [
+    "bridge/mqtt/",
+    "infra/streams/"
+   ],
+   "date": "2025-12-17T00:00:00.000Z",
+   "ref": "telemetry-ingest#408",
+   "capabilities": [
+    "hardware-to-cloud"
+   ],
+   "context": "integration"
+  },
+  {
+   "id": "telemetry-ingest:109",
+   "type": "review",
+   "repo": "telemetry-ingest",
+   "person": "priya-raman",
+   "title": "Review on: Backpressure-aware MQTT bridge from device fleet to cloud stream",
+   "summary": "Device clocks drift, so event time cannot be trusted for ordering. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "bridge/mqtt/",
+    "infra/streams/"
+   ],
+   "date": "2025-12-16T00:00:00.000Z",
+   "ref": "telemetry-ingest#409",
+   "capabilities": [
+    "hardware-to-cloud"
+   ],
+   "context": "integration"
+  },
+  {
+   "id": "ledger-db:110",
+   "type": "pr",
+   "repo": "ledger-db",
+   "person": "aiko-tanaka",
+   "title": "Shard payments ledger by tenant with online backfill",
+   "summary": "Postgres logical replication into 16 shards keyed by tenant. Backfill runs online with throttling and checksum verification. Cross-repo change touches billing-api and reporting.",
+   "paths": [
+    "db/shards/",
+    "billing/"
+   ],
+   "date": "2026-02-07T00:00:00.000Z",
+   "ref": "ledger-db#410",
+   "capabilities": [
+    "database migration"
+   ],
+   "context": "migration"
+  },
+  {
+   "id": "ledger-db:111",
+   "type": "doc",
+   "repo": "ledger-db",
+   "person": "aiko-tanaka",
+   "title": "RFC: Tenant sharding for the ledger",
+   "summary": "Shard key selection, rebalancing, cross-shard queries, and the cutover runbook.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2026-01-26T00:00:00.000Z",
+   "ref": "ledger-db/docs/rfcs",
+   "capabilities": [
+    "zero-downtime migration",
+    "database migration"
+   ],
+   "context": "design"
+  },
+  {
+   "id": "ledger-db:112",
+   "type": "pr",
+   "repo": "ledger-db",
+   "person": "nadia-haddad",
+   "title": "Cross-repo migration: move reporting reads to shard-aware client",
+   "summary": "Updates reporting-service and billing-api to the shard-aware client. Feature flag per tenant, verified with shadow reads.",
+   "paths": [
+    "reporting/",
+    "billing/"
+   ],
+   "date": "2026-03-04T00:00:00.000Z",
+   "ref": "ledger-db#413",
+   "capabilities": [
+    "database migration"
+   ]
+  },
+  {
+   "id": "ledger-db:113",
+   "type": "review",
+   "repo": "ledger-db",
+   "person": "dmitri-volkov",
+   "title": "Review on: Shard payments ledger by tenant with online backfill",
+   "summary": "Checksums on the backfill should be per-tenant ranges, not whole-table, or one slow tenant stalls verification. Also add a kill switch that pauses replication without dropping the slot.",
+   "paths": [
+    "db/shards/",
+    "billing/"
+   ],
+   "date": "2026-02-05T00:00:00.000Z",
+   "ref": "ledger-db#413",
+   "capabilities": [
+    "database migration"
+   ],
+   "context": "migration"
+  },
+  {
+   "id": "ledger-db:114",
+   "type": "review",
+   "repo": "ledger-db",
+   "person": "nadia-haddad",
+   "title": "Review on: Shard payments ledger by tenant with online backfill",
+   "summary": "Checksums on the backfill should be per-tenant ranges, not whole-table, or one slow tenant stalls verification. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "db/shards/",
+    "billing/"
+   ],
+   "date": "2026-02-04T00:00:00.000Z",
+   "ref": "ledger-db#414",
+   "capabilities": [
+    "database migration"
+   ],
+   "context": "migration"
+  },
+  {
+   "id": "payments-api:115",
+   "type": "pr",
+   "repo": "payments-api",
+   "person": "victor-nguyen",
+   "title": "Hotfix: stop retry storm on payment provider timeouts",
+   "summary": "Production incident Sev1. Exponential retries without jitter amplified a provider timeout into 40x load. Adds jittered backoff, a retry budget per merchant, and a circuit breaker. Rollback tested.",
+   "paths": [
+    "services/payments/"
+   ],
+   "date": "2024-06-28T00:00:00.000Z",
+   "ref": "payments-api#415",
+   "capabilities": [
+    "incident response"
+   ],
+   "context": "incident"
+  },
+  {
+   "id": "payments-api:116",
+   "type": "doc",
+   "repo": "payments-api",
+   "person": "victor-nguyen",
+   "title": "Postmortem: Payment provider timeout storm",
+   "summary": "Timeline, contributing factors, and the retry-budget design that came out of it.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2024-06-16T00:00:00.000Z",
+   "ref": "payments-api/docs/rfcs",
+   "capabilities": [
+    "incident response"
+   ],
+   "context": "design"
+  },
+  {
+   "id": "payments-api:117",
+   "type": "pr",
+   "repo": "payments-api",
+   "person": "kenji-mori",
+   "title": "Add retry budgets and idempotency keys to settlement worker",
+   "summary": "Follow-up from the incident postmortem. Settlement worker now enforces idempotency keys and a global retry budget.",
+   "paths": [
+    "workers/settlement/"
+   ],
+   "date": "2024-07-23T00:00:00.000Z",
+   "ref": "payments-api#418",
+   "capabilities": [
+    "incident response"
+   ],
+   "context": "incident"
+  },
+  {
+   "id": "payments-api:118",
+   "type": "review",
+   "repo": "payments-api",
+   "person": "amara-eze",
+   "title": "Review on: Hotfix: stop retry storm on payment provider timeouts",
+   "summary": "The breaker should open on error ratio over a window, not a raw count, or low-traffic merchants will never trip it. Please also emit a metric when the retry budget is exhausted so on-call sees it before customers do.",
+   "paths": [
+    "services/payments/"
+   ],
+   "date": "2024-06-26T00:00:00.000Z",
+   "ref": "payments-api#418",
+   "capabilities": [
+    "incident response"
+   ],
+   "context": "incident"
+  },
+  {
+   "id": "payments-api:119",
+   "type": "review",
+   "repo": "payments-api",
+   "person": "kenji-mori",
+   "title": "Review on: Hotfix: stop retry storm on payment provider timeouts",
+   "summary": "The breaker should open on error ratio over a window, not a raw count, or low-traffic merchants will never trip it. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "services/payments/"
+   ],
+   "date": "2024-06-25T00:00:00.000Z",
+   "ref": "payments-api#419",
+   "capabilities": [
+    "incident response"
+   ],
+   "context": "incident"
+  },
+  {
+   "id": "notify:120",
+   "type": "pr",
+   "repo": "notify",
+   "person": "luc-a-ferrer",
+   "title": "Initial implementation of notification service",
+   "summary": "New service from scratch: templating, per-channel delivery workers, user preference store, and a delivery log. Greenfield, designed for email, push, and SMS adapters.",
+   "paths": [
+    "services/notify/",
+    "workers/"
+   ],
+   "date": "2025-06-16T00:00:00.000Z",
+   "ref": "notify#420",
+   "capabilities": [],
+   "context": "zero-to-one"
+  },
+  {
+   "id": "notify:121",
+   "type": "doc",
+   "repo": "notify",
+   "person": "luc-a-ferrer",
+   "title": "Design doc: Notification service architecture",
+   "summary": "Greenfield architecture: channels, preference resolution, delivery guarantees, and why we chose at-least-once with dedupe.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2025-06-04T00:00:00.000Z",
+   "ref": "notify/docs/rfcs",
+   "capabilities": [],
+   "context": "design"
+  },
+  {
+   "id": "notify:122",
+   "type": "pr",
+   "repo": "notify",
+   "person": "jonas-lindqvist",
+   "title": "Add webhook connector and delivery retries to notify",
+   "summary": "Integration adapter for customer webhooks with signed payloads and exponential retry.",
+   "paths": [
+    "services/notify/",
+    "connectors/"
+   ],
+   "date": "2025-07-11T00:00:00.000Z",
+   "ref": "notify#423",
+   "capabilities": [],
+   "context": "integration"
+  },
+  {
+   "id": "notify:123",
+   "type": "review",
+   "repo": "notify",
+   "person": "nadia-haddad",
+   "title": "Review on: Initial implementation of notification service",
+   "summary": "Preferences should be resolved at send time, not enqueue time, or a user who opts out after enqueue still gets the message. Keep the template renderer pure so it can be unit tested without the queue.",
+   "paths": [
+    "services/notify/",
+    "workers/"
+   ],
+   "date": "2025-06-14T00:00:00.000Z",
+   "ref": "notify#423",
+   "capabilities": [],
+   "context": "zero-to-one"
+  },
+  {
+   "id": "notify:124",
+   "type": "review",
+   "repo": "notify",
+   "person": "jonas-lindqvist",
+   "title": "Review on: Initial implementation of notification service",
+   "summary": "Preferences should be resolved at send time, not enqueue time, or a user who opts out after enqueue still gets the message. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "services/notify/",
+    "workers/"
+   ],
+   "date": "2025-06-13T00:00:00.000Z",
+   "ref": "notify#424",
+   "capabilities": [],
+   "context": "zero-to-one"
+  },
+  {
+   "id": "platform-infra:125",
+   "type": "pr",
+   "repo": "platform-infra",
+   "person": "owen-pratt",
+   "title": "Autoscale build and batch pools to cut Kubernetes cost",
+   "summary": "Replaces fixed node pools with autoscaling and spot capacity for batch. Helm and Terraform changes. Cuts idle spend by roughly a third in the first month.",
+   "paths": [
+    "infra/k8s/",
+    "infra/terraform/"
+   ],
+   "date": "2024-05-06T00:00:00.000Z",
+   "ref": "platform-infra#425",
+   "capabilities": [
+    "platform and infrastructure"
+   ]
+  },
+  {
+   "id": "platform-infra:126",
+   "type": "doc",
+   "repo": "platform-infra",
+   "person": "owen-pratt",
+   "title": "Runbook: Kubernetes capacity and cost",
+   "summary": "How autoscaling, spot, and disruption budgets interact, with the dashboards to watch.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2024-04-24T00:00:00.000Z",
+   "ref": "platform-infra/docs/rfcs",
+   "capabilities": [
+    "platform and infrastructure"
+   ],
+   "context": "design"
+  },
+  {
+   "id": "platform-infra:127",
+   "type": "pr",
+   "repo": "platform-infra",
+   "person": "mei-ling-chou",
+   "title": "Introduce pod disruption budgets and priority classes",
+   "summary": "Prevents autoscaler churn from evicting latency-sensitive services.",
+   "paths": [
+    "infra/k8s/"
+   ],
+   "date": "2024-05-31T00:00:00.000Z",
+   "ref": "platform-infra#428",
+   "capabilities": [
+    "performance",
+    "platform and infrastructure"
+   ],
+   "context": "optimization"
+  },
+  {
+   "id": "platform-infra:128",
+   "type": "review",
+   "repo": "platform-infra",
+   "person": "luc-a-ferrer",
+   "title": "Review on: Autoscale build and batch pools to cut Kubernetes cost",
+   "summary": "Spot interruptions need a drain hook or batch jobs will lose in-flight work. Set priority classes so the autoscaler scales down batch before it touches serving pods.",
+   "paths": [
+    "infra/k8s/",
+    "infra/terraform/"
+   ],
+   "date": "2024-05-04T00:00:00.000Z",
+   "ref": "platform-infra#428",
+   "capabilities": [
+    "platform and infrastructure"
+   ]
+  },
+  {
+   "id": "platform-infra:129",
+   "type": "review",
+   "repo": "platform-infra",
+   "person": "mei-ling-chou",
+   "title": "Review on: Autoscale build and batch pools to cut Kubernetes cost",
+   "summary": "Spot interruptions need a drain hook or batch jobs will lose in-flight work. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "infra/k8s/",
+    "infra/terraform/"
+   ],
+   "date": "2024-05-03T00:00:00.000Z",
+   "ref": "platform-infra#429",
+   "capabilities": [
+    "platform and infrastructure"
+   ]
+  },
+  {
+   "id": "observability:130",
+   "type": "pr",
+   "repo": "observability",
+   "person": "elena-sokolova",
+   "title": "Roll out OpenTelemetry tracing across services",
+   "summary": "Adds OpenTelemetry SDK with tail-based sampling, trace-linked logs, and a collector deployment. Metrics pipeline moved to the same collector.",
+   "paths": [
+    "otel/",
+    "services/"
+   ],
+   "date": "2026-02-22T00:00:00.000Z",
+   "ref": "observability#430",
+   "capabilities": [
+    "telemetry and observability"
+   ],
+   "context": "migration"
+  },
+  {
+   "id": "observability:131",
+   "type": "doc",
+   "repo": "observability",
+   "person": "elena-sokolova",
+   "title": "Guide: Tracing conventions",
+   "summary": "Span naming, attributes, cardinality limits, and sampling policy.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2026-02-10T00:00:00.000Z",
+   "ref": "observability/docs/rfcs",
+   "capabilities": [
+    "telemetry and observability"
+   ],
+   "context": "design"
+  },
+  {
+   "id": "observability:132",
+   "type": "pr",
+   "repo": "observability",
+   "person": "jonas-lindqvist",
+   "title": "Add SLO dashboards and burn-rate alerts",
+   "summary": "Prometheus burn-rate alerting for the top 12 user journeys.",
+   "paths": [
+    "dashboards/",
+    "alerts/"
+   ],
+   "date": "2026-03-19T00:00:00.000Z",
+   "ref": "observability#433",
+   "capabilities": [
+    "telemetry and observability"
+   ]
+  },
+  {
+   "id": "observability:133",
+   "type": "review",
+   "repo": "observability",
+   "person": "zara-abdi",
+   "title": "Review on: Roll out OpenTelemetry tracing across services",
+   "summary": "Head-based sampling will drop the rare slow traces you actually want. Use tail-based sampling at the collector and keep a small always-sample rule for errors.",
+   "paths": [
+    "otel/",
+    "services/"
+   ],
+   "date": "2026-02-20T00:00:00.000Z",
+   "ref": "observability#433",
+   "capabilities": [
+    "telemetry and observability"
+   ]
+  },
+  {
+   "id": "observability:134",
+   "type": "review",
+   "repo": "observability",
+   "person": "jonas-lindqvist",
+   "title": "Review on: Roll out OpenTelemetry tracing across services",
+   "summary": "Head-based sampling will drop the rare slow traces you actually want. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "otel/",
+    "services/"
+   ],
+   "date": "2026-02-19T00:00:00.000Z",
+   "ref": "observability#434",
+   "capabilities": [
+    "telemetry and observability"
+   ]
+  },
+  {
+   "id": "mobile-app:135",
+   "type": "pr",
+   "repo": "mobile-app",
+   "person": "rafael-costa",
+   "title": "Offline-first sync engine with conflict resolution",
+   "summary": "Local database with an operation log, per-field merge, and background sync for iOS and Android. Conflicts resolved by field-level last-writer-wins with server-side overrides for money fields.",
+   "paths": [
+    "sync/",
+    "ios/",
+    "android/"
+   ],
+   "date": "2024-10-08T00:00:00.000Z",
+   "ref": "mobile-app#435",
+   "capabilities": [
+    "mobile and offline sync"
+   ]
+  },
+  {
+   "id": "mobile-app:136",
+   "type": "doc",
+   "repo": "mobile-app",
+   "person": "rafael-costa",
+   "title": "Design: Offline sync model",
+   "summary": "Operation log, merge rules, and failure modes for long offline periods.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2024-09-26T00:00:00.000Z",
+   "ref": "mobile-app/docs/rfcs",
+   "capabilities": [],
+   "context": "design"
+  },
+  {
+   "id": "mobile-app:137",
+   "type": "pr",
+   "repo": "mobile-app",
+   "person": "amara-eze",
+   "title": "Reduce sync payload size with delta encoding",
+   "summary": "Delta encoding on the operation log cut cellular data use significantly.",
+   "paths": [
+    "sync/"
+   ],
+   "date": "2024-11-02T00:00:00.000Z",
+   "ref": "mobile-app#438",
+   "capabilities": []
+  },
+  {
+   "id": "mobile-app:138",
+   "type": "review",
+   "repo": "mobile-app",
+   "person": "hannah-bauer",
+   "title": "Review on: Offline-first sync engine with conflict resolution",
+   "summary": "Field-level merge is right, but money fields should never auto-merge. Surface the conflict. Also test clock skew between devices, since last-writer-wins depends on it.",
+   "paths": [
+    "sync/",
+    "ios/",
+    "android/"
+   ],
+   "date": "2024-10-06T00:00:00.000Z",
+   "ref": "mobile-app#438",
+   "capabilities": [
+    "mobile and offline sync"
+   ]
+  },
+  {
+   "id": "mobile-app:139",
+   "type": "review",
+   "repo": "mobile-app",
+   "person": "amara-eze",
+   "title": "Review on: Offline-first sync engine with conflict resolution",
+   "summary": "Field-level merge is right, but money fields should never auto-merge. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "sync/",
+    "ios/",
+    "android/"
+   ],
+   "date": "2024-10-05T00:00:00.000Z",
+   "ref": "mobile-app#439",
+   "capabilities": [
+    "mobile and offline sync"
+   ]
+  },
+  {
+   "id": "data-pipelines:140",
+   "type": "pr",
+   "repo": "data-pipelines",
+   "person": "imran-qureshi",
+   "title": "Backfill 3 years of events with idempotent Airflow DAGs",
+   "summary": "Rewrites ingestion as idempotent batch tasks so reruns are safe, then backfills history in partitioned windows with dbt checks.",
+   "paths": [
+    "dags/",
+    "dbt/"
+   ],
+   "date": "2026-02-26T00:00:00.000Z",
+   "ref": "data-pipelines#440",
+   "capabilities": [
+    "database migration",
+    "data pipelines"
+   ],
+   "context": "migration"
+  },
+  {
+   "id": "data-pipelines:141",
+   "type": "doc",
+   "repo": "data-pipelines",
+   "person": "imran-qureshi",
+   "title": "Runbook: Backfilling safely",
+   "summary": "Idempotency rules, partition sizing, and verification queries.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2026-02-14T00:00:00.000Z",
+   "ref": "data-pipelines/docs/rfcs",
+   "capabilities": [],
+   "context": "design"
+  },
+  {
+   "id": "data-pipelines:142",
+   "type": "pr",
+   "repo": "data-pipelines",
+   "person": "elena-sokolova",
+   "title": "Add data-quality gates to ingestion pipeline",
+   "summary": "Row-count and schema-drift checks block bad batches before they reach the warehouse.",
+   "paths": [
+    "dags/",
+    "checks/"
+   ],
+   "date": "2026-03-23T00:00:00.000Z",
+   "ref": "data-pipelines#443",
+   "capabilities": [
+    "data pipelines"
+   ]
+  },
+  {
+   "id": "data-pipelines:143",
+   "type": "review",
+   "repo": "data-pipelines",
+   "person": "jonas-lindqvist",
+   "title": "Review on: Backfill 3 years of events with idempotent Airflow DAGs",
+   "summary": "Partition windows should align to the source system retention or a late backfill silently drops rows. Make every task safe to rerun before you scale the backfill.",
+   "paths": [
+    "dags/",
+    "dbt/"
+   ],
+   "date": "2026-02-24T00:00:00.000Z",
+   "ref": "data-pipelines#443",
+   "capabilities": [
+    "database migration",
+    "data pipelines"
+   ],
+   "context": "migration"
+  },
+  {
+   "id": "data-pipelines:144",
+   "type": "review",
+   "repo": "data-pipelines",
+   "person": "elena-sokolova",
+   "title": "Review on: Backfill 3 years of events with idempotent Airflow DAGs",
+   "summary": "Partition windows should align to the source system retention or a late backfill silently drops rows. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "dags/",
+    "dbt/"
+   ],
+   "date": "2026-02-23T00:00:00.000Z",
+   "ref": "data-pipelines#444",
+   "capabilities": [
+    "database migration",
+    "data pipelines"
+   ],
+   "context": "migration"
+  },
+  {
+   "id": "security-platform:145",
+   "type": "pr",
+   "repo": "security-platform",
+   "person": "zara-abdi",
+   "title": "Automated secrets rotation with KMS and short-lived credentials",
+   "summary": "Rotates service credentials via Vault with KMS-wrapped keys. Removes long-lived secrets from CI. Includes a threat model for the rotation path.",
+   "paths": [
+    "vault/",
+    "ci/"
+   ],
+   "date": "2025-02-19T00:00:00.000Z",
+   "ref": "security-platform#445",
+   "capabilities": [
+    "security engineering"
+   ]
+  },
+  {
+   "id": "security-platform:146",
+   "type": "doc",
+   "repo": "security-platform",
+   "person": "zara-abdi",
+   "title": "Threat model: Secrets rotation",
+   "summary": "Assets, trust boundaries, and abuse cases for the rotation pipeline.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2025-02-07T00:00:00.000Z",
+   "ref": "security-platform/docs/rfcs",
+   "capabilities": [
+    "security engineering"
+   ],
+   "context": "design"
+  },
+  {
+   "id": "security-platform:147",
+   "type": "pr",
+   "repo": "security-platform",
+   "person": "victor-nguyen",
+   "title": "Add key rotation drills and break-glass procedure",
+   "summary": "Quarterly rotation drills and a documented break-glass flow.",
+   "paths": [
+    "vault/",
+    "docs/"
+   ],
+   "date": "2025-03-16T00:00:00.000Z",
+   "ref": "security-platform#448",
+   "capabilities": [
+    "security engineering"
+   ]
+  },
+  {
+   "id": "security-platform:148",
+   "type": "review",
+   "repo": "security-platform",
+   "person": "tom-s-herrera",
+   "title": "Review on: Automated secrets rotation with KMS and short-lived credentials",
+   "summary": "Rotation must tolerate overlapping validity or you will take down consumers mid-rotation. Add a canary consumer that fails loudly before the old key is revoked.",
+   "paths": [
+    "vault/",
+    "ci/"
+   ],
+   "date": "2025-02-17T00:00:00.000Z",
+   "ref": "security-platform#448",
+   "capabilities": [
+    "security engineering"
+   ]
+  },
+  {
+   "id": "security-platform:149",
+   "type": "review",
+   "repo": "security-platform",
+   "person": "victor-nguyen",
+   "title": "Review on: Automated secrets rotation with KMS and short-lived credentials",
+   "summary": "Rotation must tolerate overlapping validity or you will take down consumers mid-rotation. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "vault/",
+    "ci/"
+   ],
+   "date": "2025-02-16T00:00:00.000Z",
+   "ref": "security-platform#449",
+   "capabilities": [
+    "security engineering"
+   ]
+  },
+  {
+   "id": "search-service:150",
+   "type": "pr",
+   "repo": "search-service",
+   "person": "priya-raman",
+   "title": "Hybrid BM25 and vector retrieval with reranker",
+   "summary": "Adds an embedding index alongside BM25 and a lightweight reranker. Relevance evaluated against a labeled query set, p99 latency kept under budget with a cache.",
+   "paths": [
+    "search/index/",
+    "search/rank/"
+   ],
+   "date": "2025-06-15T00:00:00.000Z",
+   "ref": "search-service#450",
+   "capabilities": [
+    "performance",
+    "search and retrieval"
+   ],
+   "context": "optimization"
+  },
+  {
+   "id": "search-service:151",
+   "type": "doc",
+   "repo": "search-service",
+   "person": "priya-raman",
+   "title": "Design: Hybrid retrieval",
+   "summary": "Why hybrid, how we evaluate relevance, and the reindex strategy.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2025-06-03T00:00:00.000Z",
+   "ref": "search-service/docs/rfcs",
+   "capabilities": [
+    "search and retrieval"
+   ],
+   "context": "design"
+  },
+  {
+   "id": "search-service:152",
+   "type": "pr",
+   "repo": "search-service",
+   "person": "marcus-webb",
+   "title": "Incremental embedding refresh to avoid full reindex",
+   "summary": "Only re-embeds changed documents and checkpoints progress.",
+   "paths": [
+    "search/index/"
+   ],
+   "date": "2025-07-10T00:00:00.000Z",
+   "ref": "search-service#453",
+   "capabilities": [
+    "search and retrieval"
+   ]
+  },
+  {
+   "id": "search-service:153",
+   "type": "review",
+   "repo": "search-service",
+   "person": "owen-pratt",
+   "title": "Review on: Hybrid BM25 and vector retrieval with reranker",
+   "summary": "Evaluate on a held-out query set before shipping. Offline relevance gains often vanish on tail queries. Also watch embedding model upgrades, since they invalidate the whole index.",
+   "paths": [
+    "search/index/",
+    "search/rank/"
+   ],
+   "date": "2025-06-13T00:00:00.000Z",
+   "ref": "search-service#453",
+   "capabilities": [
+    "search and retrieval"
+   ]
+  },
+  {
+   "id": "search-service:154",
+   "type": "review",
+   "repo": "search-service",
+   "person": "marcus-webb",
+   "title": "Review on: Hybrid BM25 and vector retrieval with reranker",
+   "summary": "Evaluate on a held-out query set before shipping. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "search/index/",
+    "search/rank/"
+   ],
+   "date": "2025-06-12T00:00:00.000Z",
+   "ref": "search-service#454",
+   "capabilities": [
+    "search and retrieval"
+   ]
+  },
+  {
+   "id": "build-tools:155",
+   "type": "pr",
+   "repo": "build-tools",
+   "person": "grace-okafor",
+   "title": "Remote build cache and flaky test quarantine for the monorepo",
+   "summary": "Introduces a remote cache and a quarantine lane for flaky tests. CI p50 dropped from 31 to 12 minutes.",
+   "paths": [
+    "build/",
+    "ci/"
+   ],
+   "date": "2026-06-06T00:00:00.000Z",
+   "ref": "build-tools#455",
+   "capabilities": [
+    "performance",
+    "build and CI"
+   ],
+   "context": "optimization"
+  },
+  {
+   "id": "build-tools:156",
+   "type": "doc",
+   "repo": "build-tools",
+   "person": "grace-okafor",
+   "title": "Guide: Working in the monorepo",
+   "summary": "Build layout, cache behavior, and how to debug a cache miss.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2026-05-25T00:00:00.000Z",
+   "ref": "build-tools/docs/rfcs",
+   "capabilities": [
+    "performance",
+    "build and CI"
+   ],
+   "context": "design"
+  },
+  {
+   "id": "build-tools:157",
+   "type": "pr",
+   "repo": "build-tools",
+   "person": "nadia-haddad",
+   "title": "Shard CI test suites by historical duration",
+   "summary": "Balances shards using timing data from previous runs.",
+   "paths": [
+    "ci/"
+   ],
+   "date": "2026-07-01T00:00:00.000Z",
+   "ref": "build-tools#458",
+   "capabilities": [
+    "database migration"
+   ]
+  },
+  {
+   "id": "build-tools:158",
+   "type": "review",
+   "repo": "build-tools",
+   "person": "amara-eze",
+   "title": "Review on: Remote build cache and flaky test quarantine for the monorepo",
+   "summary": "Cache keys must include toolchain versions or you will serve stale artifacts after an upgrade. Quarantine needs an owner and an expiry date, otherwise it becomes a graveyard.",
+   "paths": [
+    "build/",
+    "ci/"
+   ],
+   "date": "2026-06-04T00:00:00.000Z",
+   "ref": "build-tools#458",
+   "capabilities": [
+    "performance",
+    "build and CI"
+   ],
+   "context": "optimization"
+  },
+  {
+   "id": "build-tools:159",
+   "type": "review",
+   "repo": "build-tools",
+   "person": "nadia-haddad",
+   "title": "Review on: Remote build cache and flaky test quarantine for the monorepo",
+   "summary": "Cache keys must include toolchain versions or you will serve stale artifacts after an upgrade. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "build/",
+    "ci/"
+   ],
+   "date": "2026-06-03T00:00:00.000Z",
+   "ref": "build-tools#459",
+   "capabilities": [
+    "performance",
+    "build and CI"
+   ],
+   "context": "optimization"
+  },
+  {
+   "id": "public-api:160",
+   "type": "pr",
+   "repo": "public-api",
+   "person": "dmitri-volkov",
+   "title": "API versioning with deprecation headers and sunset policy",
+   "summary": "Adds date-based API versions, Sunset and Deprecation headers, and a usage report so account teams can chase stragglers before breaking changes land.",
+   "paths": [
+    "api/versions/",
+    "docs/"
+   ],
+   "date": "2024-12-05T00:00:00.000Z",
+   "ref": "public-api#460",
+   "capabilities": [
+    "API design"
+   ]
+  },
+  {
+   "id": "public-api:161",
+   "type": "doc",
+   "repo": "public-api",
+   "person": "dmitri-volkov",
+   "title": "RFC: Versioning and deprecation policy",
+   "summary": "Rules for breaking changes, notice periods, and the migration toolkit.",
+   "paths": [
+    "docs/rfcs/"
+   ],
+   "date": "2024-11-23T00:00:00.000Z",
+   "ref": "public-api/docs/rfcs",
+   "capabilities": [
+    "API design"
+   ],
+   "context": "design"
+  },
+  {
+   "id": "public-api:162",
+   "type": "pr",
+   "repo": "public-api",
+   "person": "sam-whitfield",
+   "title": "Schema evolution checks in CI for OpenAPI changes",
+   "summary": "Blocks breaking changes without a version bump.",
+   "paths": [
+    "api/",
+    "ci/"
+   ],
+   "date": "2024-12-30T00:00:00.000Z",
+   "ref": "public-api#463",
+   "capabilities": [
+    "API design"
+   ]
+  },
+  {
+   "id": "public-api:163",
+   "type": "review",
+   "repo": "public-api",
+   "person": "elena-sokolova",
+   "title": "Review on: API versioning with deprecation headers and sunset policy",
+   "summary": "The usage report should group by API key, not by endpoint, or support cannot tell which customer is still on the old shape. Give a long sunset window for anything on mobile.",
+   "paths": [
+    "api/versions/",
+    "docs/"
+   ],
+   "date": "2024-12-03T00:00:00.000Z",
+   "ref": "public-api#463",
+   "capabilities": [
+    "API design"
+   ]
+  },
+  {
+   "id": "public-api:164",
+   "type": "review",
+   "repo": "public-api",
+   "person": "sam-whitfield",
+   "title": "Review on: API versioning with deprecation headers and sunset policy",
+   "summary": "The usage report should group by API key, not by endpoint, or support cannot tell which customer is still on the old shape. I would also add a staged rollout with a kill switch.",
+   "paths": [
+    "api/versions/",
+    "docs/"
+   ],
+   "date": "2024-12-02T00:00:00.000Z",
+   "ref": "public-api#464",
+   "capabilities": [
+    "API design"
+   ]
+  },
+  {
+   "id": "notify:165",
+   "type": "pr",
+   "repo": "notify",
+   "person": "nadia-haddad",
+   "title": "Fix typo in onboarding copy",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-07-25T00:00:00.000Z",
+   "ref": "notify#866",
+   "capabilities": []
+  },
+  {
+   "id": "payments-api:166",
+   "type": "pr",
+   "repo": "payments-api",
+   "person": "mei-ling-chou",
+   "title": "Add unit tests for date formatting",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-07-19T00:00:00.000Z",
+   "ref": "payments-api#867",
+   "capabilities": []
+  },
+  {
+   "id": "platform-infra:167",
+   "type": "pr",
+   "repo": "platform-infra",
+   "person": "beth-kowalski",
+   "title": "Add unit tests for date formatting",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-02-16T00:00:00.000Z",
+   "ref": "platform-infra#868",
+   "capabilities": []
+  },
+  {
+   "id": "data-pipelines:168",
+   "type": "pr",
+   "repo": "data-pipelines",
+   "person": "devon-brooks",
+   "title": "Add unit tests for date formatting",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-07-29T00:00:00.000Z",
+   "ref": "data-pipelines#869",
+   "capabilities": []
+  },
+  {
+   "id": "ledger-db:169",
+   "type": "pr",
+   "repo": "ledger-db",
+   "person": "zara-abdi",
+   "title": "Add unit tests for date formatting",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-01-01T00:00:00.000Z",
+   "ref": "ledger-db#870",
+   "capabilities": []
+  },
+  {
+   "id": "build-tools:170",
+   "type": "pr",
+   "repo": "build-tools",
+   "person": "priya-raman",
+   "title": "Update README for local setup",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-01-28T00:00:00.000Z",
+   "ref": "build-tools#871",
+   "capabilities": []
+  },
+  {
+   "id": "security-platform:171",
+   "type": "pr",
+   "repo": "security-platform",
+   "person": "zara-abdi",
+   "title": "Update README for local setup",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-11-29T00:00:00.000Z",
+   "ref": "security-platform#872",
+   "capabilities": []
+  },
+  {
+   "id": "auth-service:172",
+   "type": "pr",
+   "repo": "auth-service",
+   "person": "beth-kowalski",
+   "title": "Bump dependencies and fix lint",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-10-08T00:00:00.000Z",
+   "ref": "auth-service#873",
+   "capabilities": []
+  },
+  {
+   "id": "ledger-db:173",
+   "type": "pr",
+   "repo": "ledger-db",
+   "person": "elena-sokolova",
+   "title": "Bump dependencies and fix lint",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-01-25T00:00:00.000Z",
+   "ref": "ledger-db#874",
+   "capabilities": []
+  },
+  {
+   "id": "telemetry-ingest:174",
+   "type": "pr",
+   "repo": "telemetry-ingest",
+   "person": "aiko-tanaka",
+   "title": "Bump dependencies and fix lint",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-01-09T00:00:00.000Z",
+   "ref": "telemetry-ingest#875",
+   "capabilities": []
+  },
+  {
+   "id": "search-service:175",
+   "type": "pr",
+   "repo": "search-service",
+   "person": "zara-abdi",
+   "title": "Update README for local setup",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-09-18T00:00:00.000Z",
+   "ref": "search-service#876",
+   "capabilities": []
+  },
+  {
+   "id": "payments-api:176",
+   "type": "pr",
+   "repo": "payments-api",
+   "person": "zara-abdi",
+   "title": "Rename internal helper for clarity",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-04-29T00:00:00.000Z",
+   "ref": "payments-api#877",
+   "capabilities": []
+  },
+  {
+   "id": "mobile-app:177",
+   "type": "pr",
+   "repo": "mobile-app",
+   "person": "priya-raman",
+   "title": "Bump dependencies and fix lint",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-04-23T00:00:00.000Z",
+   "ref": "mobile-app#878",
+   "capabilities": []
+  },
+  {
+   "id": "search-service:178",
+   "type": "pr",
+   "repo": "search-service",
+   "person": "tom-s-herrera",
+   "title": "Rename internal helper for clarity",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-05-06T00:00:00.000Z",
+   "ref": "search-service#879",
+   "capabilities": []
+  },
+  {
+   "id": "security-platform:179",
+   "type": "pr",
+   "repo": "security-platform",
+   "person": "priya-raman",
+   "title": "Fix typo in onboarding copy",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-12-28T00:00:00.000Z",
+   "ref": "security-platform#880",
+   "capabilities": []
+  },
+  {
+   "id": "public-api:180",
+   "type": "pr",
+   "repo": "public-api",
+   "person": "kenji-mori",
+   "title": "Update README for local setup",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-04-30T00:00:00.000Z",
+   "ref": "public-api#881",
+   "capabilities": []
+  },
+  {
+   "id": "search-service:181",
+   "type": "pr",
+   "repo": "search-service",
+   "person": "hannah-bauer",
+   "title": "Rename internal helper for clarity",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-05-18T00:00:00.000Z",
+   "ref": "search-service#882",
+   "capabilities": []
+  },
+  {
+   "id": "mobile-app:182",
+   "type": "pr",
+   "repo": "mobile-app",
+   "person": "marcus-webb",
+   "title": "Update README for local setup",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2024-12-28T00:00:00.000Z",
+   "ref": "mobile-app#883",
+   "capabilities": []
+  },
+  {
+   "id": "search-service:183",
+   "type": "pr",
+   "repo": "search-service",
+   "person": "jonas-lindqvist",
+   "title": "Fix typo in onboarding copy",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-10-06T00:00:00.000Z",
+   "ref": "search-service#884",
+   "capabilities": []
+  },
+  {
+   "id": "security-platform:184",
+   "type": "pr",
+   "repo": "security-platform",
+   "person": "luc-a-ferrer",
+   "title": "Fix typo in onboarding copy",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-05-10T00:00:00.000Z",
+   "ref": "security-platform#885",
+   "capabilities": []
+  },
+  {
+   "id": "telemetry-ingest:185",
+   "type": "pr",
+   "repo": "telemetry-ingest",
+   "person": "jonas-lindqvist",
+   "title": "Bump dependencies and fix lint",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2024-12-12T00:00:00.000Z",
+   "ref": "telemetry-ingest#886",
+   "capabilities": []
+  },
+  {
+   "id": "public-api:186",
+   "type": "pr",
+   "repo": "public-api",
+   "person": "tom-s-herrera",
+   "title": "Rename internal helper for clarity",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-10-26T00:00:00.000Z",
+   "ref": "public-api#887",
+   "capabilities": []
+  },
+  {
+   "id": "notify:187",
+   "type": "pr",
+   "repo": "notify",
+   "person": "priya-raman",
+   "title": "Rename internal helper for clarity",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-07-13T00:00:00.000Z",
+   "ref": "notify#888",
+   "capabilities": []
+  },
+  {
+   "id": "payments-api:188",
+   "type": "pr",
+   "repo": "payments-api",
+   "person": "dmitri-volkov",
+   "title": "Fix typo in onboarding copy",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-06-26T00:00:00.000Z",
+   "ref": "payments-api#889",
+   "capabilities": []
+  },
+  {
+   "id": "platform-infra:189",
+   "type": "pr",
+   "repo": "platform-infra",
+   "person": "zara-abdi",
+   "title": "Bump dependencies and fix lint",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-04-25T00:00:00.000Z",
+   "ref": "platform-infra#890",
+   "capabilities": []
+  },
+  {
+   "id": "ledger-db:190",
+   "type": "pr",
+   "repo": "ledger-db",
+   "person": "rafael-costa",
+   "title": "Update README for local setup",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-10-07T00:00:00.000Z",
+   "ref": "ledger-db#891",
+   "capabilities": []
+  },
+  {
+   "id": "observability:191",
+   "type": "pr",
+   "repo": "observability",
+   "person": "tom-s-herrera",
+   "title": "Fix typo in onboarding copy",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-01-14T00:00:00.000Z",
+   "ref": "observability#892",
+   "capabilities": []
+  },
+  {
+   "id": "payments-api:192",
+   "type": "pr",
+   "repo": "payments-api",
+   "person": "grace-okafor",
+   "title": "Update README for local setup",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-12-17T00:00:00.000Z",
+   "ref": "payments-api#893",
+   "capabilities": []
+  },
+  {
+   "id": "observability:193",
+   "type": "pr",
+   "repo": "observability",
+   "person": "beth-kowalski",
+   "title": "Update README for local setup",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-11-18T00:00:00.000Z",
+   "ref": "observability#894",
+   "capabilities": []
+  },
+  {
+   "id": "auth-service:194",
+   "type": "pr",
+   "repo": "auth-service",
+   "person": "hannah-bauer",
+   "title": "Rename internal helper for clarity",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-04-14T00:00:00.000Z",
+   "ref": "auth-service#895",
+   "capabilities": []
+  },
+  {
+   "id": "platform-infra:195",
+   "type": "pr",
+   "repo": "platform-infra",
+   "person": "imran-qureshi",
+   "title": "Bump dependencies and fix lint",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-01-11T00:00:00.000Z",
+   "ref": "platform-infra#896",
+   "capabilities": []
+  },
+  {
+   "id": "search-service:196",
+   "type": "pr",
+   "repo": "search-service",
+   "person": "amara-eze",
+   "title": "Bump dependencies and fix lint",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-02-14T00:00:00.000Z",
+   "ref": "search-service#897",
+   "capabilities": []
+  },
+  {
+   "id": "auth-service:197",
+   "type": "pr",
+   "repo": "auth-service",
+   "person": "sam-whitfield",
+   "title": "Rename internal helper for clarity",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-05-09T00:00:00.000Z",
+   "ref": "auth-service#898",
+   "capabilities": []
+  },
+  {
+   "id": "platform-infra:198",
+   "type": "pr",
+   "repo": "platform-infra",
+   "person": "luc-a-ferrer",
+   "title": "Update README for local setup",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-03-31T00:00:00.000Z",
+   "ref": "platform-infra#899",
+   "capabilities": []
+  },
+  {
+   "id": "notify:199",
+   "type": "pr",
+   "repo": "notify",
+   "person": "kenji-mori",
+   "title": "Rename internal helper for clarity",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-07-30T00:00:00.000Z",
+   "ref": "notify#900",
+   "capabilities": []
+  },
+  {
+   "id": "security-platform:200",
+   "type": "pr",
+   "repo": "security-platform",
+   "person": "hannah-bauer",
+   "title": "Rename internal helper for clarity",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-05-28T00:00:00.000Z",
+   "ref": "security-platform#901",
+   "capabilities": []
+  },
+  {
+   "id": "ledger-db:201",
+   "type": "pr",
+   "repo": "ledger-db",
+   "person": "aiko-tanaka",
+   "title": "Fix typo in onboarding copy",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-02-19T00:00:00.000Z",
+   "ref": "ledger-db#902",
+   "capabilities": []
+  },
+  {
+   "id": "security-platform:202",
+   "type": "pr",
+   "repo": "security-platform",
+   "person": "imran-qureshi",
+   "title": "Fix typo in onboarding copy",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2026-04-17T00:00:00.000Z",
+   "ref": "security-platform#903",
+   "capabilities": []
+  },
+  {
+   "id": "ledger-db:203",
+   "type": "pr",
+   "repo": "ledger-db",
+   "person": "imran-qureshi",
+   "title": "Update README for local setup",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-08-07T00:00:00.000Z",
+   "ref": "ledger-db#904",
+   "capabilities": []
+  },
+  {
+   "id": "search-service:204",
+   "type": "pr",
+   "repo": "search-service",
+   "person": "victor-nguyen",
+   "title": "Update README for local setup",
+   "summary": "Small maintenance change.",
+   "paths": [
+    "misc/"
+   ],
+   "date": "2025-03-03T00:00:00.000Z",
+   "ref": "search-service#905",
+   "capabilities": []
+  }
+ ],
+ "optOut": [
+  "owen-pratt"
+ ]
+}
