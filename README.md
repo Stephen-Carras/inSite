@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/insite-lockup-dark.svg">
+  <img alt="inSite" src="assets/insite-lockup-light.svg" height="64">
+</picture>
+
 # inSite
 
 **Find who has done it before, with receipts.**
